@@ -29,3 +29,17 @@ pytest
 ```
 
 Tests use synthetic data only, so they run without the raw CSV.
+
+## Data pipeline (DE workstream)
+
+Setup:
+
+    python3 -m venv .venv && source .venv/bin/activate
+    pip install -r requirements.txt
+
+| Task | Command | Main outputs |
+|---|---|---|
+| DE-01 Raw data loader | `python -m src.data.load` | `src/data/load.py`, `configs/data.yaml` |
+
+`configs/data.yaml` lists numerical/categorical features, the target and leakage columns.
+`duration` is known only after the call, so it is excluded from the main pre-call model.
