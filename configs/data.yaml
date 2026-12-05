@@ -1,0 +1,40 @@
+# Источник данных: UCI Bank Marketing (id=222), файл bank-additional-full.csv
+raw_path: data/raw/bank-additional-full.csv
+separator: ";"
+target: y
+positive_label: "yes"
+
+numerical:
+  - age
+  - duration
+  - campaign
+  - pdays
+  - previous
+  - emp.var.rate
+  - cons.price.idx
+  - cons.conf.idx
+  - euribor3m
+  - nr.employed
+
+categorical:
+  - job
+  - marital
+  - education
+  - default
+  - housing
+  - loan
+  - contact
+  - month
+  - day_of_week
+  - poutcome
+
+# Утечка: duration известна только после звонка — в основную модель не идёт
+leakage_columns:
+  - duration
+
+macro_columns:
+  - emp.var.rate
+  - cons.price.idx
+  - cons.conf.idx
+  - euribor3m
+  - nr.employed

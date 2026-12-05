@@ -1,0 +1,17 @@
+# Настройки очистки данных (EPIC 2, #10–#11)
+
+# Дубликаты удаляются до train/test split
+drop_duplicates: true
+
+# Что делать с 'unknown' в категориальных колонках:
+#   keep — оставить отдельной категорией (по умолчанию: unknown несёт сигнал)
+#   mode — заменить самым частым значением (считается только на train)
+#   nan  — заменить на NaN
+unknown_strategy: keep
+# Можно задать стратегию для отдельных колонок, например:
+# unknown_per_column:
+#   marital: mode
+unknown_per_column: {}
+
+# pdays = 999 → флаг contacted_before = 0, а само значение заменяется на pdays_fill_value
+pdays_fill_value: -1
