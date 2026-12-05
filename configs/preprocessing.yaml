@@ -1,0 +1,42 @@
+# Настройки очистки данных (EPIC 2, #10–#11)
+
+# Дубликаты удаляются до train/test split
+drop_duplicates: true
+
+# Что делать с 'unknown' в категориальных колонках:
+#   keep — оставить отдельной категорией (по умолчанию: unknown несёт сигнал)
+#   mode — заменить самым частым значением (считается только на train)
+#   nan  — заменить на NaN
+unknown_strategy: keep
+# Можно задать стратегию для отдельных колонок, например:
+# unknown_per_column:
+#   marital: mode
+unknown_per_column: {}
+
+# pdays = 999 → флаг contacted_before = 0, а само значение заменяется на pdays_fill_value
+pdays_fill_value: -1
+
+# Выбросы (#12). Пороги считаются на train (fit) и применяются к test (transform).
+#   method: quantile — границы = квантили; iqr — Q1 - k·IQR, Q3 + k·IQR
+#   columns: {колонка: [нижний квантиль или null, верхний квантиль или null]}
+# age НЕ ограничиваем: все значения валидны, а в поздний период доля клиентов 60+
+# резко растёт и они чаще подписываются (см. reports/findings/outlier_treatment.md).
+outliers:
+  method: quantile
+  iqr_k: 1.5
+  columns:
+    campaign: [null, 0.99]
+
+# Кодирование категорий (#13)
+#   onehot  — для линейных моделей и KNN
+#   ordinal — для деревьев (Decision Tree, Random Forest, Gradient Boosting)
+# Категории реже min_frequency (доля строк train) объединяются в одну «infrequent»
+# (например default = yes — 3 строки, education = illiterate — 18 строк).
+encoding:
+  method: onehot
+  min_frequency: 0.001
+
+# Масштабирование числовых признаков (#14): standard | robust | minmax | none
+# Для деревьев масштабирование не нужно (none).
+scaling:
+  method: standard
